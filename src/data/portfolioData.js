@@ -9,7 +9,7 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/faiz-al-amirin',
   instagram: 'https://www.instagram.com/pppaizz_al?',
   tiktok: 'https://www.tiktok.com/@ppppaizzzz',
-  cv: 'https://drive.google.com/file/d/1adbsQhb-jbJhKQZKWzm1vBVm66wsUzQg/view?usp=sharing',
+  cv: 'https://drive.google.com/file/d/1AN3tULskgNbHNZiEk2s7kH-xdON9hvZA/view?usp=drive_link',
   photo: 'images/formal 1.png',
   heroPhoto: 'images/WPZ_5239 copy 2 (1).jpg',
   toeflCertificate:
