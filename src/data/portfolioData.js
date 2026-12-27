@@ -1,3 +1,11 @@
+/* ------------------------------------------------------------------ */
+/*  LINK GOOGLE DRIVE — proyek Dashboard Data Analyst                  */
+/*  Tempel link Google Drive proyek di antara tanda kutip di bawah.    */
+/*  Contoh: 'https://drive.google.com/drive/folders/xxxxxxxxxxxx'      */
+/*  Tombol "Buka di Google Drive" di modal otomatis aktif setelah diisi. */
+/* ------------------------------------------------------------------ */
+const DASHBOARD_DRIVE_URL = 'https://drive.google.com/file/d/1tcaYFKkrVWNmPYvlIf8Zq96u-Mf6FCPw/view?usp=drive_link'
+
 export const profile = {
   name: 'Faiz Al Amirin',
   shortName: 'Faiz',
@@ -11,6 +19,8 @@ export const profile = {
   tiktok: 'https://www.tiktok.com/@ppppaizzzz',
   cv: 'https://drive.google.com/file/d/1p01-4GedVvBwjpVIt77-Olu-JX49Vvb7/view',
   photo: 'images/formal 1.png',
+  // Foto di kartu hero. Bisa JPG/PNG biasa (memenuhi kartu) atau PNG transparan
+  // hasil hapus background, mis. 'images/hero-cutout.png' (tampil sebagai cutout).
   heroPhoto: 'images/WPZ_5239 copy 2 (1).jpg',
   toeflCertificate:
     'https://drive.google.com/file/d/1YadEjKEVZF1gacgf34Gqa94M8kNdTIcH/view?usp=sharing',
@@ -19,18 +29,16 @@ export const profile = {
 export const toolsData = [
   { name: 'Figma', tool: 'figma' },
   { name: 'Canva', tool: 'canva' },
-  { name: 'Affinity Designer', tool: 'affinity' },
-  { name: 'Adobe Photoshop', tool: 'photoshop' },
   { name: 'Microsoft Excel', tool: 'excel' },
   { name: 'Google Sheets', tool: 'sheets' },
   { name: 'Google Docs', tool: 'docs' },
+  { name: 'Google Slides', tool: 'slides' },
   { name: 'Google Forms', tool: 'forms' },
   { name: 'Microsoft Word', tool: 'word' },
+  { name: 'Microsoft PowerPoint', tool: 'powerpoint' },
   { name: 'Notion', tool: 'notion' },
-  { name: 'CapCut', tool: 'capcut' },
   { name: 'Alight Motion', tool: 'alight' },
-  { name: 'Pinterest', tool: 'pinterest' },
-  { name: 'Adobe Lightroom', tool: 'lightroom' },
+  { name: 'SQL Dasar', tool: 'sql' },
 ]
 
 export const experiencesData = [
@@ -48,8 +56,8 @@ export const experiencesData = [
     shortDescEn:
       'Verified prospective customer data, conducted field observations, and assessed financing feasibility using the 5C framework to support sound lending decisions.',
     images: ['images/Pembukaan magang bersama DPL-resized-to-medium.jpeg'],
-    jobDesk: ['Menganalisis kelayakan pembiayaan terhadap 10 calon nasabah melalui pemeriksaan dokumen, verifikasi informasi, dan survei lapangan.', 'Melakukan penilaian risiko pembiayaan menggunakan prinsip 5C (Character, Capacity, Capital, Collateral, dan Condition of Economy) untuk mengidentifikasi profil risiko calon debitur.', 'Meninjau informasi keuangan dan kondisi usaha calon nasabah sebagai bahan pendukung evaluasi kapasitas pembayaran dan Menyusun dokumentasi hasil verifikasi dan analisis sebagai bahan pertimbangan proses pembiayaan.'],
-    jobDeskEn: ['Analyzed the financing feasibility of 10 prospective customers through document checks, information verification, and field surveys.', 'Conducted financing risk assessments using the 5C framework (Character, Capacity, Capital, Collateral, and Condition of Economy) to identify prospective debtors’ risk profiles.', 'Reviewed prospective customers’ financial information and business conditions to support payment capacity evaluation, and prepared documentation of verification and analysis results as input for the financing decision process.'],
+    jobDesk: ['Melakukan penilaian risiko pembiayaan menggunakan prinsip 5C (Character, Capacity, Capital, Collateral, dan Condition of Economy) kepada 10 calon nasabah.', 'Memverifikasi dokumen dan menyurvei 10 usaha untuk menilai kemampuan bayar. ', 'Menandai kasus penghasilan yang tidak masuk akal dibandingkan pekerjaan calon nasabah.', 'Menyusun laporan analisis sebagai bahan pertimbangan manajer cabang'],
+    jobDeskEn: ['Assessed 10 financing applicants using the 5C framework.', 'Verified documents and surveyed 10 businesses to evaluate repayment capacity.', 'Flagged income claims that were inconsistent with applicants occupations.', 'Prepared analysis reports to support the branch managers financing decisions.'],
     skills: ['Risk Assessment', 'Prinsip 5C', 'Financial Analysis', 'Data Verification'],
     certificateUrl: 'dokumen/Sertifikat Magang BMT Mandiri Sejahtera.pdf',
     location: 'Bojonegoro, Indonesia',
@@ -67,8 +75,8 @@ export const experiencesData = [
     shortDescEn:
       'Managed data entry and validation for more than 1,000 beneficiaries of a subsidized staple food distribution program, ensuring accuracy, consistency, and completeness.',
     images: ['images/WhatsApp Image 2026-05-28 at 8.37.27 PM.jpeg'],
-    jobDesk: ['Melakukan input, pemeriksaan, dan validasi lebih dari 1.000 data penerima manfaat dengan mencocokkan informasi peserta terhadap dokumen pendukung guna memastikan akurasi dan konsistensi data.', 'Bertanggung jawab dalam pelaksanaan administrasi dan pengelolaan data penerima manfaat pada kegiatan distribusi sembako bersubsidi Pertamina yang diselenggarakan melalui vendor event organizer 89 Production.', 'Melaksanakan rekonsiliasi data, mengidentifikasi ketidaksesuaian informasi, serta mendukung kelancaran proses registrasi dan administrasi kegiatan sesuai prosedur operasional yang berlaku.'],
-    jobDeskEn: ['Entered, reviewed, and validated more than 1,000 beneficiary records by cross-checking participant information against supporting documents to ensure data accuracy and consistency.', 'Managed administration and beneficiary data for Pertamina’s subsidized staple food distribution program, delivered through event organizer vendor 89 Production.', 'Performed data reconciliation, identified information discrepancies, and supported the smooth registration and administrative process in line with applicable operating procedures.'],
+    jobDesk: ['Memvalidasi 1.000+ data penerima sembako bersubsidi terhadap dokumen pendukung.', 'Melaksanakan rekonsiliasi data dan menindaklanjuti 17 ketidaksesuaian data saat registrasi.'],
+    jobDeskEn: ['Validated 1,000+ beneficiary records against supporting documents.', 'Reconciled data and followed up on 17 discrepancies during registration.'],
     skills: ['Data Validation', 'Microsoft Excel', 'Database', 'Accuracy'],
     detailUrl: 'https://www.instagram.com/p/DXHKBwJkoyo/?igsh=YzMxYTJ0YnlpY2Vj',
     location: 'Bojonegoro, Indonesia',
@@ -82,12 +90,12 @@ export const experiencesData = [
     organization: 'Populi Center',
     period: 'November 2024',
     shortDesc:
-      'Input, verifikasi, dan rekonsiliasi data hasil pemungutan suara TPS secara real-time dengan menjaga akurasi di tengah tenggat waktu yang ketat.',
+      'Melakukan input dan verifikasi data hasil suara dari sampel TPS untuk mendukung proses quick count Pilkada 2024 di wilayah Bojonegoro.',
     shortDescEn:
-      'Entered, verified, and reconciled polling station results in real time while maintaining accuracy under tight deadlines.',
+      'Entered and verified vote data from sampled polling stations for the 2024 Bojonegoro regional election.',
     images: ['images/WhatsApp Image 2026-06-06 at 10.59.30 PM.jpeg'],
-    jobDesk: ['Melakukan input dan verifikasi data hasil suara dari sampel TPS untuk mendukung proses quick count Pilkada 2024 di wilayah Bojonegoro, dengan pemeriksaan dokumen pendukung untuk menjaga akurasi dan konsistensi data.', 'Memeriksa dokumen pendukung untuk meminimalisasi potensi kesalahan input (human error) dan menjaga konsistensi pelaporan.', 'Menyusun rekapitulasi hasil verifikasi dan melaporkan temuan data secara berkala kepada koordinator guna mendukung akurasi hasil quick count.'],
-    jobDeskEn: ['Entered and verified vote results from polling station samples to support the 2024 Pilkada quick count process in Bojonegoro, reviewing supporting documents to maintain data accuracy and consistency.', 'Checked supporting documents to minimize potential input errors (human error) and maintain consistent reporting.', 'Compiled verification recaps and reported data findings periodically to the coordinator to support the accuracy of quick count results.'],
+    jobDesk: ['Melakukan input dan verifikasi data hasil suara dari sampel TPS untuk mendukung proses quick count Pilkada 2024 di wilayah Bojonegoro.'],
+    jobDeskEn: ['Entered and verified vote data from sampled polling stations for the 2024 Bojonegoro regional election.'],
     skills: ['Quick Count', 'Data Reconciliation', 'Accuracy', 'Reporting'],
     location: 'Bojonegoro, Indonesia',
   },
@@ -106,8 +114,8 @@ export const experiencesData = [
     shortDescEn:
       'Planned content, wrote promotional copy, and produced digital and print assets for a national event, from social media feeds to videotron backdrops.',
     images: ['images/Frame 8 resize.png'],
-    jobDesk: ['Berkontribusi dalam koordinasi dan persiapan penyelenggaraan Sharabic National Championship (SNC) 2026 sebagai kompetisi tingkat nasional.', 'Memimpin pembuatan desain grafis untuk kebutuhan publikasi digital, termasuk poster, materi promosi, dan konten media sosial dengan memperhatikan konsistensi visual dan kejelasan informasi.', 'Mengembangkan materi desain visual dan mengoordinasikan kebutuhan kreatif untuk mendukung konsistensi komunikasi serta identitas acara.'],
-    jobDeskEn: ['Contributed to the coordination and preparation of the Sharabic National Championship (SNC) 2026 as a national-level competition.', 'Led graphic design production for digital publication needs, including posters, promotional materials, and social media content, with attention to visual consistency and information clarity.', 'Developed visual design materials and coordinated creative requirements to support consistent communication and event identity.'],
+    jobDesk: ['•	Memimpin pembuatan desain grafis untuk kebutuhan publikasi digital, termasuk poster, materi promosi, dan konten media sosial dengan memperhatikan konsistensi visual dan kejelasan informasi sebagai kompetisi tingkat nasional.', '•	Mengembangkan materi desain visual dan mengoordinasikan kebutuhan kreatif untuk mendukung konsistensi komunikasi serta identitas acara.'],
+    jobDeskEn: ['•	Led graphic design for a national-level competition, creating clear, visually consistent posters, promotional materials, and social media content.', 'Developed visual design materials and coordinated creative needs to maintain consistent event communication and identity.'],
     skills: ['Social Media Strategy', 'Graphic Design', 'Copywriting', 'Branding'],
     detailUrl: 'https://www.instagram.com/snc_2026?utm_source=qr',
     location: 'Bojonegoro, Indonesia',
@@ -123,12 +131,12 @@ export const experiencesData = [
     period: 'Oktober 2025 – April 2026',
     periodEn: 'October 2025 – April 2026',
     shortDesc:
-      'Memimpin siklus produksi desain dan mengelola branding media sosial organisasi fakultas dengan standar visual yang konsisten.',
+      'Mengelola proses produksi konten mulai dari perencanaan ide.',
     shortDescEn:
-      'Led the design production cycle and managed the faculty organization’s social media branding with a consistent visual standard.',
+      'Planned, designed, and published content using an editorial calendar.',
     images: ['images/bem fotbar2-resized-to-medium.jpeg'],
-    jobDesk: ['Mengelola proses produksi konten mulai dari perencanaan ide, penyusunan kalender konten, pembuatan materi visual, hingga publikasi.', 'Mengoordinasikan kebutuhan publikasi dengan divisi lain dan memastikan setiap materi komunikasi selaras dengan identitas serta pesan organisasi.', 'Mengevaluasi performa konten media sosial secara berkala dan menyusun rekomendasi perbaikan untuk menjaga konsistensi branding fakultas.'],
-    jobDeskEn: ['Managed the content production process, from idea planning and content calendar development to visual asset creation and publication.', 'Coordinated publication needs with other divisions and ensured every communication material aligned with the organization’s identity and messaging.', 'Evaluated social media content performance periodically and prepared improvement recommendations to maintain the faculty’s branding consistency.'],
+    jobDesk: ['Mengelola proses produksi konten mulai dari perencanaan ide, penyusunan kalender konten, pembuatan materi visual, hingga publikasi.'],
+    jobDeskEn: ['Planned, designed, and published content using an editorial calendar.'],
     skills: ['Design Leadership', 'Branding', 'Team Coordination', 'Creative Direction'],
     location: 'Bojonegoro, Indonesia',
   },
@@ -147,8 +155,8 @@ export const experiencesData = [
     shortDescEn:
       'Developed Bank Indonesia financial literacy content and managed the organization’s digital information flow.',
     images: ['images/DSC00859-resized-to-medium.jpeg'],
-    jobDesk: ['Mendukung pengelolaan komunikasi dan publikasi kegiatan organisasi melalui pembuatan konten serta materi informasi digital.', 'Berkolaborasi dalam dokumentasi dan penyebarluasan informasi program kerja untuk meningkatkan jangkauan komunikasi kepada anggota dan masyarakat.', 'Menyusun materi edukasi literasi keuangan Bank Indonesia yang mudah dipahami dan relevan bagi mahasiswa serta masyarakat umum.'],
-    jobDeskEn: ['Supported the management of organizational communication and activity publication through content creation and digital information materials.', 'Collaborated on documenting and disseminating program information to expand communication reach among members and the public.', 'Developed Bank Indonesia financial literacy educational materials that were easy to understand and relevant for students and the general public.'],
+    jobDesk: ['Mendukung pengelolaan komunikasi dan publikasi kegiatan organisasi melalui pembuatan konten serta materi informasi digital.', 'Berkolaborasi dalam dokumentasi dan penyebarluasan informasi program kerja untuk meningkatkan jangkauan komunikasi kepada anggota dan masyarakat.'],
+    jobDeskEn: ['Supported the organizations communications and publications by creating digital content and information materials.', 'Collaborated on documenting and sharing work program updates to expand outreach to members and the public.'],
     skills: ['Digital Content', 'Public Communication', 'Literasi Keuangan'],
     location: 'Bojonegoro, Indonesia',
   },
@@ -167,14 +175,44 @@ export const experiencesData = [
     shortDescEn:
       'Supervised the creative design team and shaped the study program’s public communication strategy across digital platforms.',
     images: ['images/hmp-resized-to-medium.jpeg'],
-    jobDesk: ['Mengoordinasikan pelaksanaan program kerja divisi dalam bidang komunikasi, publikasi, dan pengelolaan informasi organisasi.', 'Bertanggung jawab atas pengembangan desain visual secara menyeluruh untuk kebutuhan publikasi dan identitas visual organisasi.', 'Berkontribusi dalam tim Penerimaan Mahasiswa Baru (PMB) melalui penyusunan materi komunikasi dan publikasi program studi, termasuk kampanye Future-Proof Law yang mengangkat prospek karier di bidang Sharia Fintech.'],
-    jobDeskEn: ['Coordinated the division’s work program implementation in communication, publication, and organizational information management.', 'Took responsibility for end-to-end visual design development for publication needs and the organization’s visual identity.', 'Contributed to the New Student Admission (PMB) team by preparing study program communication and publication materials, including the Future-Proof Law campaign highlighting career prospects in Sharia Fintech.'],
+    jobDesk: ['Mengoordinasikan 7 anggota dalam pelaksanaan program kerja divisi komunikasi, publikasi, dan pengelolaan informasi.', 'Berkontribusi dalam tim Penerimaan Mahasiswa Baru (PMB) melalui penyusunan materi komunikasi dan publikasi program studi, termasuk kampanye Future-Proof Law yang mengangkat prospek karier di bidang Sharia Fintech.'],
+    jobDeskEn: ['Coordinated 7 members in executing the division`s communication, publication, and information management programs.', 'Contributed to the New Student Admissions team by developing study program publicity materials, including the "Future-Proof Law" campaign highlighting career prospects in Sharia fintech.'],
     skills: ['Creative Direction', 'Visual Communication', 'Management'],
     location: 'Bojonegoro, Indonesia',
   },
 ]
 
 export const projectsData = [
+  {
+    id: 'proj-0',
+    category: 'data',
+    badge: 'Dashboard',
+    icon: 'LayoutDashboard',
+    title: 'Dashboard Data Analyst',
+    titleEn: 'Data Analyst Dashboard',
+    organization: 'Proyek Mandiri — Data & Risk Analyst',
+    period: '2026',
+    shortDesc:
+      'Studi kasus end-to-end analisis risiko kredit pada portofolio pembiayaan mikro syariah (simulasi). Menggunakan PostgreSQL untuk pembersihan data dan audit anomali sebelum divisualisasikan menjadi dashboard monitoring NPL dan watchlist tunggakan di Power BI Desktop.',
+    shortDescEn:
+      'End-to-end simulated case study on Islamic microfinance credit risk. Uses PostgreSQL for data cleaning, deduplication, and anomaly auditing, paired with an interactive Power BI Desktop dashboard for NPL monitoring and arrears watchlisting.',
+    description:
+      'Studi kasus simulasi untuk memantau kualitas portofolio pembiayaan mikro syariah (akad Murabahah, Musyarakah, dan Mudharabah) di 3 cabang (Tuban, Bojonegoro, Lamongan) yang terdiri dari 8 nasabah dan 10 akad. Seluruh pembersihan data dilakukan di level database sebelum masuk ke visualisasi.',
+    descriptionEn:
+      'A simulated end-to-end case study monitoring an Islamic microfinance portfolio (Murabahah, Musyarakah, and Mudharabah contracts) across 3 branches (Tuban, Bojonegoro, Lamongan) covering 8 customers and 10 financing accounts. Data cleansing and quality checks are handled at the database layer before reaching the dashboard.',
+    images: ['images/Screenshot 2026-12-27 210235.png'],
+    jobDesk: [
+      'Pemodelan & Audit Data (PostgreSQL): Menyusun relasi 3 tabel (nasabah, pembiayaan, pembayaran) dan membangun 3 SQL View untuk mengelompokkan risiko (Lancar/DPK/NPL), mendeduplikasi referensi ganda (REF-2026-010), menyaring nominal negatif (-Rp2.500.000), serta menandai skor kredit kosong sebelum data divisualisasikan.',
+      'Dashboard & Insight Portofolio: Membuat laporan 2 halaman (monitoring & log audit 3 anomali) yang menampilkan rasio NPL 32,84% (Tuban 57,14%; Bojonegoro 35,71%; Lamongan 0,00%) serta watchlist 9 akad aktif yang menandai akad 1010 tanpa riwayat pembayaran.',
+    ],
+    jobDeskEn: [
+      'Data Modeling & Auditing (PostgreSQL): Structured 3 relational tables (nasabah, pembiayaan, pembayaran) and built 3 SQL Views to classify risk buckets (Lancar/DPK/NPL), deduplicate reference codes (REF-2026-010), filter negative entries (-IDR 2,500,000), and flag null credit scores prior to reporting.',
+      'Dashboard & Portfolio Insights: Created a 2-page report (monitoring & 3-anomaly audit log) highlighting a 32.84% NPL ratio (Tuban 57.14%; Bojonegoro 35.71%; Lamongan 0.00%) and a 9-contract active watchlist flagging contract 1010 with zero payment history.',
+    ],
+    tools: ['PostgreSQL', 'SQL Dasar', 'Data Cleaning', 'Data Visualization'],
+    drive: true,
+    link: DASHBOARD_DRIVE_URL,
+  },
   {
     id: 'proj-1',
     category: 'data',
@@ -192,10 +230,6 @@ export const projectsData = [
       'Proyek ini berfokus pada penataan data nasabah yang mengajukan pembiayaan. Data dibersihkan, divalidasi, dan direkapitulasi agar tim analis dapat menilai kelayakan pembiayaan serta memastikan kesesuaian akad dengan prinsip syariah. Output utama berupa spreadsheet terstruktur yang memudahkan penelusuran dan pengambilan keputusan.',
     descriptionEn:
       'This project focused on organizing data for customers applying for financing. Records were cleaned, validated, and recapped so the analyst team could assess financing feasibility and confirm sharia contract compliance. The main output was a structured spreadsheet for easier traceability and decision-making.',
-    images: [
-      'images/Screenshot 2026-06-07 at 1.06.16 AM.png',
-      'images/Screenshot 2026-06-07 at 1.06.37 AM.png',
-    ],
     jobDesk: ['Membersihkan dan memvalidasi data nasabah dari duplikasi, data kosong, serta ketidakkonsistenan format sebelum proses rekapitulasi.', 'Menyusun rekapitulasi kepatuhan akad syariah dan mencocokkan kelengkapan dokumen pendukung setiap nasabah.', 'Membangun spreadsheet terstruktur dengan formula VLOOKUP untuk mempercepat penelusuran data dan mendukung analisis risiko pembiayaan.'],
     jobDeskEn: ['Cleaned and validated customer data to remove duplicates, empty fields, and inconsistent formats before recap processing.', 'Prepared sharia contract compliance recaps and cross-checked the completeness of each customer’s supporting documents.', 'Built a structured spreadsheet with VLOOKUP formulas to speed up data traceability and support financing risk analysis.'],
     tools: ['Microsoft Excel', 'Risk Assessment', 'VLOOKUP', 'Validation'],
@@ -217,7 +251,6 @@ export const projectsData = [
       'Bertanggung jawab dalam proses administrasi dan validasi data penerima program distribusi sembako bersubsidi. Pekerjaan mencakup pemeriksaan kelengkapan identitas, pencocokan data antar-sumber, penandaan duplikasi, serta penyusunan laporan progres distribusi secara berkala.',
     descriptionEn:
       'Responsible for the administration and validation of beneficiary data for a subsidized staple food distribution program. Work included identity completeness checks, cross-source matching, duplicate flagging, and periodic distribution progress reports.',
-    images: ['images/WhatsApp Image 2026-05-28 at 8.37.27 PM.jpeg'],
     jobDesk: ['Memeriksa kelengkapan identitas penerima manfaat dan mencocokkan data antar-sumber untuk memastikan validitas data.', 'Menandai duplikasi serta ketidaksesuaian data dan melakukan klarifikasi kepada pihak terkait sebelum data dilaporkan.', 'Menyusun laporan progres distribusi secara berkala sebagai bahan pemantauan program CSR.'],
     jobDeskEn: ['Checked beneficiary identity completeness and matched records across sources to ensure data validity.', 'Flagged duplicate and inconsistent records and clarified them with relevant parties before reporting.', 'Prepared periodic distribution progress reports to support CSR program monitoring.'],
     tools: ['Microsoft Excel', 'VLOOKUP', 'Validation', 'Risk Assessment'],
@@ -240,10 +273,6 @@ export const projectsData = [
       'Mendukung administrasi lembaga dalam pengelolaan data BPPNDGS. Proses kerja mencakup input data penerima, pengecekan konsistensi format, pencocokan dengan dokumen pendukung, serta penyiapan rekap akhir yang siap diserahkan ke dinas terkait.',
     descriptionEn:
       'Supported institutional administration in managing BPPNDGS data. The workflow covered beneficiary data entry, format consistency checks, matching against supporting documents, and preparing final recaps for submission to the relevant agency.',
-    images: [
-      'images/Screenshot 2026-06-07 at 12.46.26 AM.webp',
-      'images/day 3.webp',
-    ],
     jobDesk: ['Melakukan input data penerima bantuan operasional ke dalam format yang ditetapkan dan memastikan kelengkapan setiap entri.', 'Mengecek konsistensi format serta mencocokkan data dengan dokumen pendukung untuk menghindari kesalahan pencatatan.', 'Menyiapkan rekapitulasi akhir data BPPNDGS agar siap diserahkan kepada dinas terkait.'],
     jobDeskEn: ['Entered operational assistance beneficiary data into the required format and ensured every entry was complete.', 'Checked format consistency and matched records against supporting documents to avoid recording errors.', 'Prepared final BPPNDGS data recaps for submission to the relevant agency.'],
     tools: ['Microsoft Excel', 'VLOOKUP', 'Validation', 'Data Entry'],
@@ -454,10 +483,14 @@ export const skillCategories = [
       { name: 'Google Sheets', tool: 'sheets' },
       { name: 'Google Forms', tool: 'forms' },
       { name: 'Google Docs', tool: 'docs' },
+      { name: 'Google Slides', tool: 'slides' },
       { name: 'Microsoft Word', tool: 'word' },
+      { name: 'Microsoft PowerPoint', tool: 'powerpoint' },
       { name: 'Notion', tool: 'notion' },
       { name: 'Data Validation', icon: 'BadgeCheck' },
       { name: 'VLOOKUP & Data Cleaning', icon: 'FileSearch' },
+      { name: 'SUMIFS', icon: 'Sigma' },
+      { name: 'SQL Dasar', tool: 'sql' },
     ],
   },
   {
@@ -466,9 +499,6 @@ export const skillCategories = [
     items: [
       { name: 'Figma', tool: 'figma' },
       { name: 'Canva', tool: 'canva' },
-      { name: 'Affinity Designer', tool: 'affinity' },
-      { name: 'Adobe Photoshop', tool: 'photoshop' },
-      { name: 'CapCut', tool: 'capcut' },
       { name: 'Alight Motion', tool: 'alight' },
       { name: 'Social Media Strategy', icon: 'Share2' },
       { name: 'Copywriting', icon: 'PenTool' },

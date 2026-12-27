@@ -34,29 +34,6 @@ export function ToolIcon({ name, className = 'h-5 w-5' }) {
           />
         </svg>
       )
-    case 'photoshop':
-      return (
-        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <rect x="1.3" y="1.3" width="21.4" height="21.4" rx="4.6" fill="#001E36" stroke="#31A8FF" strokeWidth="1.5" />
-          <text x="5.3" y="15.7" fill="#31A8FF" fontFamily="Outfit, Arial, sans-serif" fontSize="10" fontWeight="700">
-            Ps
-          </text>
-        </svg>
-      )
-    case 'affinity':
-      return (
-        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <defs>
-            <linearGradient id={`affinity-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#00D2FF" />
-              <stop offset="50%" stopColor="#9B51E0" />
-              <stop offset="100%" stopColor="#F2C94C" />
-            </linearGradient>
-          </defs>
-          <path d="M12 2 1.7 20.5h20.6L12 2Zm0 4.8 6.9 12.3H5.1L12 6.8Z" fill={`url(#affinity-${uid})`} />
-          <path d="M12 9.2 16.8 18H7.2L12 9.2Z" fill={`url(#affinity-${uid})`} opacity=".7" />
-        </svg>
-      )
     case 'excel':
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
@@ -105,20 +82,46 @@ export function ToolIcon({ name, className = 'h-5 w-5' }) {
           <path d="M8.4 9h7.2M8.4 11.6h7.2M8.4 14.2h5" stroke="#4285F4" strokeWidth="1.2" strokeLinecap="round" />
         </svg>
       )
+    case 'slides':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="3" fill="#F4B400" />
+          <rect x="5.6" y="5.6" width="12.8" height="12.8" rx="1.3" fill="#fff" />
+          <rect x="7.8" y="8" width="8.4" height="4.2" rx=".7" fill="#F4B400" />
+          <path d="M7.8 14.2h8.4M7.8 16.3h5.2" stroke="#F4B400" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      )
+    case 'powerpoint':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="1.5" y="2.5" width="21" height="19" rx="2.4" fill="#C43E1C" />
+          <path d="M11.3 5.8h8.2v12.4h-8.2V5.8Z" fill="#fff" opacity=".18" />
+          <path d="M12.3 7.4h6.2v9.2h-6.2V7.4Z" fill="#fff" opacity=".28" />
+          <path d="M2 5.1 9.5 2.8v18.4L2 18.9V5.1Z" fill="#B7472A" />
+          <text x="3.1" y="15.4" fill="#fff" fontFamily="Outfit, Arial, sans-serif" fontSize="9.5" fontWeight="700">
+            P
+          </text>
+        </svg>
+      )
+    case 'sql':
+      return (
+        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#336791" />
+          <ellipse cx="12" cy="7.4" rx="5.4" ry="2.2" fill="#fff" />
+          <path
+            d="M6.6 7.4v4.2c0 1.2 2.4 2.2 5.4 2.2s5.4-1 5.4-2.2V7.4M6.6 11.6v4.2c0 1.2 2.4 2.2 5.4 2.2s5.4-1 5.4-2.2v-4.2"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+      )
     case 'notion':
       return (
         <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
           <rect x="2" y="2" width="20" height="20" rx="4" fill="#fff" stroke="#111" strokeWidth="1.6" />
           <path d="M6.3 6.2h2.6l4.9 7.3V6.2h1.9v11.6h-2.4l-5.1-7.6v7.6H6.3V6.2Z" fill="#111" />
-        </svg>
-      )
-    case 'capcut':
-      return (
-        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <rect x="1.8" y="1.8" width="20.4" height="20.4" rx="5.2" fill="#111" />
-          <path d="M9.2 7.3 16.4 12l-7.2 4.7V7.3Z" fill="#fff" />
-          <circle cx="7" cy="7" r="1.5" fill="#27E1E8" />
-          <circle cx="17" cy="17" r="1.5" fill="#FF4D8D" />
         </svg>
       )
     case 'alight':
@@ -133,25 +136,6 @@ export function ToolIcon({ name, className = 'h-5 w-5' }) {
           </defs>
           <circle cx="12" cy="12" r="11" fill={`url(#alight-${uid})`} />
           <path d="M12 5.4 6.9 18.6h2.8l1-2.6h2.6l1 2.6h2.8L12 5.4Zm0 4.3 1.4 3.6h-2.8L12 9.7Z" fill="#fff" />
-        </svg>
-      )
-    case 'pinterest':
-      return (
-        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="11" fill="#E60023" />
-          <path
-            d="M12.2 5.3c-3.6 0-5.8 2.4-5.8 5 0 1.2.6 2.7 1.6 3.2.2.1.3 0 .4-.2l.3-1.1c0-.1 0-.2-.1-.3-.3-.4-.6-1.1-.6-1.8 0-2.1 1.6-4.1 4.2-4.1 2.3 0 3.6 1.4 3.6 3.3 0 2.5-1.1 4.6-2.8 4.6-.9 0-1.6-.8-1.4-1.7.3-1.1.8-2.2.8-3 0-.7-.4-1.3-1.2-1.3-.9 0-1.7 1-1.7 2.3 0 .8.3 1.4.3 1.4l-1.1 4.6c-.3 1.4 0 3.1.1 3.2 0 .1.1.1.2 0 .1-.1 1.2-1.5 1.6-2.9l.6-2.1c.3.6 1.2 1.1 2.1 1.1 2.8 0 4.7-2.6 4.7-5.8 0-2.5-2.1-4.4-5-4.4Z"
-            fill="#fff"
-          />
-        </svg>
-      )
-    case 'lightroom':
-      return (
-        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <rect x="1.3" y="1.3" width="21.4" height="21.4" rx="4.6" fill="#001E36" stroke="#31A8FF" strokeWidth="1.4" />
-          <text x="4.5" y="15.4" fill="#31A8FF" fontFamily="Outfit, Arial, sans-serif" fontSize="9" fontWeight="700">
-            Lr
-          </text>
         </svg>
       )
     case 'instagram':

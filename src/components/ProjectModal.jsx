@@ -2,11 +2,14 @@ import { useRef } from 'react'
 import {
   ArrowUpRight,
   BadgeCheck,
+  BarChart3,
   Building2,
   CalendarDays,
   Database,
   FileSpreadsheet,
+  FolderOpen,
   Info,
+  LayoutDashboard,
   Sparkles,
   Tag,
 } from 'lucide-react'
@@ -19,6 +22,8 @@ const DATA_ICONS = {
   FileSpreadsheet,
   BadgeCheck,
   Database,
+  LayoutDashboard,
+  BarChart3,
 }
 
 const isFilled = (entry) =>
@@ -30,6 +35,9 @@ function DataIcon({ name }) {
 }
 
 function InfoPanel({ item, t, categoryLabel }) {
+  const hasLink = isFilled(item.link)
+  const isDrive = Boolean(item.drive) || /drive\.google\.com/i.test(item.link || '')
+
   return (
     <aside className="space-y-3">
       <div className="rounded-2xl border border-border bg-surface2 p-4">
@@ -61,16 +69,29 @@ function InfoPanel({ item, t, categoryLabel }) {
         </div>
       </div>
 
-      {item.link && item.link !== '#' ? (
+      {hasLink ? (
         <a
           href={item.link}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-outline w-full !px-4 !py-2.5 text-xs"
         >
-          <ArrowUpRight className="h-4 w-4" />
-          {t.common.projectLink}
+          {isDrive ? (
+            <FolderOpen className="h-4 w-4" />
+          ) : (
+            <ArrowUpRight className="h-4 w-4" />
+          )}
+          {isDrive ? t.common.openDrive : t.common.projectLink}
         </a>
+      ) : isDrive ? (
+        <span
+          aria-disabled="true"
+          title={t.common.driveSoon}
+          className="btn-outline pointer-events-none w-full !px-4 !py-2.5 text-xs opacity-45"
+        >
+          <FolderOpen className="h-4 w-4" />
+          {t.common.openDrive}
+        </span>
       ) : null}
     </aside>
   )
@@ -104,8 +125,20 @@ export default function ProjectModal({ data, onClose }) {
   return (
     <ModalShell open={open} onClose={onClose} titleId={titleId}>
       {isData ? (
-        <div className="p-5 pt-16 sm:p-8 sm:pt-16">
-          <div className="flex items-start gap-4">
+        <>
+          {media.length > 0 ? (
+            <div className="relative overflow-hidden rounded-t-[1.75rem] border-b border-border bg-[#05050a] p-3 pt-14 sm:p-4 sm:pt-14">
+              <MediaGallery
+                key={item.id}
+                media={media}
+                title={title}
+                aspectClass="aspect-[16/10] sm:aspect-[16/9]"
+              />
+            </div>
+          ) : null}
+
+          <div className={`p-5 sm:p-8 ${media.length > 0 ? '' : 'pt-16 sm:pt-16'}`}>
+            <div className="flex items-start gap-4">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border-glow bg-gold-soft text-gold">
               <DataIcon name={item.icon} />
             </span>
@@ -175,7 +208,8 @@ export default function ProjectModal({ data, onClose }) {
 
             <InfoPanel item={item} t={t} categoryLabel={t.projects.filters.data} />
           </div>
-        </div>
+          </div>
+        </>
       ) : (
         <>
           <div className="relative overflow-hidden rounded-t-[1.75rem] border-b border-border bg-[#05050a] p-3 pt-14 sm:p-4 sm:pt-14">

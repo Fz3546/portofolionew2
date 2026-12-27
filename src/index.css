@@ -522,6 +522,37 @@ video {
 /* ─────────────────────────────────────────────
    MODAL SCROLL
 ───────────────────────────────────────────── */
+/* ------------------------------------------------------------------ */
+/*  PROJECT CAROUSEL                                                   */
+/* ------------------------------------------------------------------ */
+.carousel-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/*  HERO CUTOUT PHOTO                                                  */
+/* ------------------------------------------------------------------ */
+/* Fades the lower edge of the hero photo into the card (works for photos and cutouts) */
+.hero-photo-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%);
+}
+
+/* Inner stage of the hero photo card: soft accent glow at the top, then page surface */
+.hero-card-stage {
+  background:
+    radial-gradient(120% 70% at 50% 0%, var(--accent-soft), transparent 62%),
+    var(--bg2);
+}
+
 .modal-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--surface-3) transparent;

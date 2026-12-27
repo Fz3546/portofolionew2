@@ -12,6 +12,7 @@ import {
   Scale,
   Share2,
   ShieldCheck,
+  Sigma,
   Sparkles,
   TrendingUp,
 } from 'lucide-react'
@@ -35,6 +36,7 @@ const ICONS = {
   Share2,
   PenTool,
   Languages,
+  Sigma,
 }
 
 const CARD_META = {
@@ -84,7 +86,7 @@ export default function SkillsGrid() {
             const copy = t.skills.categories.find((item) => item.id === category.id)
 
             return (
-              <Reveal key={category.id} delay={index * 0.08}>
+              <Reveal key={category.id} delay={index * 0.08} className="h-full">
                 <div className="glass group flex h-full flex-col overflow-hidden rounded-3xl p-5 transition-all duration-500 hover:-translate-y-1 hover:border-border-strong hover:shadow-panel sm:p-6">
                   <div className="flex items-start gap-4">
                     <span

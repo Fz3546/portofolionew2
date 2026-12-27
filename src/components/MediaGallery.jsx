@@ -3,7 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, ImageOff, Images, Play } from 'lucide-react'
 import { useTheme } from '../context/ThemeContext'
 
-function MediaFrame({ media, title }) {
+function MediaFrame({ media, title, fallbackLabel }) {
+  const [failed, setFailed] = useState(false)
+
   if (media.type === 'video') {
     return (
       <video
@@ -19,17 +21,30 @@ function MediaFrame({ media, title }) {
     )
   }
 
+  if (failed) {
+    return (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border-strong bg-surface2 p-6 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-accent-soft text-accent">
+          <ImageOff className="h-5 w-5" />
+        </span>
+        <p className="max-w-[28ch] text-[12px] leading-relaxed text-text3">{fallbackLabel}</p>
+      </div>
+    )
+  }
+
   return (
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden">
       <img
         src={media.src}
         alt=""
         aria-hidden="true"
+        onError={() => setFailed(true)}
         className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-35 blur-3xl saturate-150"
       />
       <img
         src={media.src}
         alt={media.alt || title}
+        onError={() => setFailed(true)}
         className="relative h-full w-full object-contain"
         draggable="false"
       />
@@ -89,7 +104,12 @@ export default function MediaGallery({
             transition={{ duration: 0.26 }}
             className="absolute inset-0 flex items-center justify-center p-2 sm:p-3"
           >
-            <MediaFrame media={current} title={title} />
+            <MediaFrame
+              key={`${current.src}-${index}`}
+              media={current}
+              title={title}
+              fallbackLabel={t.common.imageSoon}
+            />
           </motion.div>
         </AnimatePresence>
 

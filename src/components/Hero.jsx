@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import {
   motion,
   useMotionValue,
@@ -6,16 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import {
-  ArrowDown,
-  ArrowRight,
-  BadgeCheck,
-  Download,
-  Mail,
-  MapPin,
-  Sparkles,
-  Verified,
-} from 'lucide-react'
+import { ArrowDown, Download, Mail, Sparkles } from 'lucide-react'
 import { BrandIcon } from './icons'
 import { useTheme } from '../context/ThemeContext'
 import { useTypewriter } from '../hooks/useTypewriter'
@@ -28,12 +19,56 @@ const SOCIALS = [
   { key: 'whatsapp', label: 'WhatsApp', href: profile.whatsapp },
 ]
 
+const FALLBACK_PHOTO = profile.photo
+const HERO_PHOTO = profile.heroPhoto || FALLBACK_PHOTO
+
+const isPng = (src) => /\.png(\?.*)?$/i.test(src)
+
+// A cutout PNG has transparent pixels; regular photos stay fully opaque.
+const hasTransparency = (img) => {
+  try {
+    if (!img.naturalWidth || !img.naturalHeight) return false
+    const width = 48
+    const height = Math.max(1, Math.round((img.naturalHeight / img.naturalWidth) * width))
+    const canvas = document.createElement('canvas')
+    canvas.width = width
+    canvas.height = height
+    const context = canvas.getContext('2d', { willReadFrequently: true })
+    if (!context) return false
+    context.drawImage(img, 0, 0, width, height)
+    const { data } = context.getImageData(0, 0, width, height)
+    let clear = 0
+    for (let i = 3; i < data.length; i += 4) {
+      if (data[i] < 240) clear += 1
+    }
+    return clear / (data.length / 4) > 0.03
+  } catch {
+    return false
+  }
+}
+
 export default function Hero() {
   const { t } = useTheme()
   const typed = useTypewriter(t.hero.roles)
   const reduceMotion = useReducedMotion()
+  const [photoSrc, setPhotoSrc] = useState(HERO_PHOTO)
+  const [isCutout, setIsCutout] = useState(() => isPng(HERO_PHOTO))
   const cardRef = useRef(null)
 
+  // If the hero photo is missing, fall back to the profile photo.
+  const handlePhotoError = () => {
+    if (photoSrc !== FALLBACK_PHOTO) {
+      setPhotoSrc(FALLBACK_PHOTO)
+      setIsCutout(false)
+    }
+  }
+
+  // Cutout PNGs (background removed) get the contain + bottom-fade treatment.
+  const handlePhotoLoad = (event) => {
+    setIsCutout(hasTransparency(event.currentTarget))
+  }
+
+  // Subtle 3D tilt so the card feels alive, never static.
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
   const rotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-7, 7]), {
@@ -205,7 +240,7 @@ export default function Hero() {
           variants={child}
           initial={reduceMotion ? false : 'hidden'}
           animate={reduceMotion ? undefined : 'show'}
-          className="relative mx-auto w-full max-w-[360px] sm:max-w-[410px]"
+          className="relative mx-auto w-full max-w-[330px] sm:max-w-[390px]"
         >
           <div
             ref={cardRef}
@@ -219,74 +254,25 @@ export default function Hero() {
             />
             <motion.div
               style={reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 1200 }}
-              className="relative rounded-[2rem] border border-border-strong bg-surface p-2 shadow-panel"
+              className="relative rounded-[2rem] border border-border-strong bg-surface p-2 shadow-panel backdrop-blur-md"
             >
-              <div className="relative overflow-hidden rounded-[1.55rem] bg-bg2">
+              <div className="hero-card-stage relative aspect-[4/5] overflow-hidden rounded-[1.55rem]">
                 <img
-                  src={profile.heroPhoto || profile.photo}
+                  src={photoSrc}
                   alt={t.hero.photoAlt}
-                  className="aspect-[4/5] w-full object-cover object-[center_18%] saturate-[0.92]"
+                  onError={handlePhotoError}
+                  onLoad={handlePhotoLoad}
+                  draggable="false"
                   loading="eager"
+                  className={`hero-photo-fade h-full w-full ${
+                    isCutout
+                      ? 'object-contain object-bottom'
+                      : 'object-cover object-[center_18%]'
+                  }`}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090e] via-[#09090e]/18 to-transparent" />
-                <div className="pointer-events-none absolute inset-0 rounded-[1.55rem] ring-1 ring-inset ring-white/10" />
-
-                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-                  <div>
-                    <div className="font-mono text-[8.5px] uppercase tracking-[0.2em] text-white/60">
-                      Risk · Data · Design
-                    </div>
-                    <div className="mt-1 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.15em] text-white/85">
-                      <MapPin className="h-3 w-3 text-gold" />
-                      {profile.location}
-                    </div>
-                  </div>
-                  <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[8.5px] uppercase tracking-[0.15em] text-white/80 backdrop-blur-md">
-                    2026
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between px-3 pb-1 pt-3">
-                <div>
-                  <div className="font-mono text-[8.5px] uppercase tracking-[0.18em] text-text3">
-                    Portfolio / Profile
-                  </div>
-                  <div className="font-outfit text-sm font-semibold text-text">Faiz Al Amirin</div>
-                </div>
-                <BadgeCheck className="h-5 w-5 text-gold" />
               </div>
             </motion.div>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-            className="glass absolute -top-6 -left-4 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-panel sm:-left-6"
-          >
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gold-soft text-gold">
-              <Verified className="h-4 w-4" />
-            </span>
-            <div>
-              <div className="font-mono text-[8px] uppercase tracking-[0.15em] text-text3">
-                {t.hero.badges.bnsp}
-              </div>
-              <div className="text-xs font-semibold text-text">{t.hero.badges.bnspSub}</div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.6 }}
-            className="glass absolute -right-3 top-8 rounded-2xl px-3.5 py-2.5 text-center shadow-panel sm:-right-7"
-          >
-            <div className="font-mono text-[8px] uppercase tracking-[0.15em] text-text3">
-              {t.hero.badges.gpa}
-            </div>
-            <div className="font-outfit text-sm font-semibold text-accent">{t.hero.badges.gpaSub}</div>
-          </motion.div>
         </motion.div>
       </div>
 
